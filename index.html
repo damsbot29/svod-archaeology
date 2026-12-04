@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СВОДЪ - База археологических находок</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <img src="images/zagolovok_2.jpg" alt="СВОДЪ - база археологических находок ярославских могильников" class="hero-image">
+    </header>
+
+    <!-- АНИМИРОВАННЫЕ ПЛАШКИ (Вынесены из контейнера, чтобы быть на всю ширину экрана) -->
+    <section class="main-categories">
+        <a href="pages/byit.html" class="banner banner-left">
+            <img src="images/plashka_predmety_byta.png" alt="Предметы быта" class="banner-default-img">
+            <span class="banner-text">Предметы быта</span>
+        </a>
+        <a href="pages/weapons.html" class="banner banner-right">
+            <img src="images/plashka_vooruzhenie.png" alt="Вооружение" class="banner-default-img">
+            <span class="banner-text">Вооружение</span>
+        </a>
+    </section>
+
+    <!-- Основной ограничивающий контейнер для контента по центру -->
+    <main class="container">
+        
+        <!-- Блок с каталогом и картой -->
+        <section class="catalog-and-map">
+            <div class="mini-catalog-section">
+                <!-- Строка поиска -->
+                <div class="main-search-wrapper">
+                    <div class="main-search-bar">
+                        <span style="color: white; filter: grayscale(1) brightness(2);">🔍</span>
+                        <input type="text" id="mainSearchInput" placeholder="Поиск находок...">
+                    </div>
+                </div>
+
+                <!-- Мини-каталог -->
+                <div class="mini-catalog-grid">
+    <div class="item-card"><img src="images/item_1.jpg" alt="Находка 1"></div>
+    <div class="item-card"><img src="images/item_2.jpg" alt="Находка 2"></div>
+    <div class="item-card"><img src="images/item_3.jpg" alt="Находка 3"></div>
+    <div class="item-card"><img src="images/item_4.jpg" alt="Находка 4"></div>
+</div>
+                <a href="pages/catalog.html" class="btn-full-catalog">Полный каталог</a>
+            </div>
+
+           <!-- Карта и кнопки могильников -->
+            <div class="map-section">
+                
+                <!-- ОСТАВЬ ТОЛЬКО ЭТУ СТРОЧКУ ДЛЯ КАРТЫ. Убедись, что расширение (.jpg или .png) правильное -->
+                <img src="images/map.jpg" alt="Карта" class="map-image">
+                
+                <div class="map-buttons">
+                    <a href="pages/timirevo.html" class="btn-location">Тимирево</a>
+                    <a href="pages/petrovskoe.html" class="btn-location">Петровское</a>
+                    <a href="pages/mikhailovskoe.html" class="btn-location">Михайловское</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- О проекте -->
+        <section class="about-project">
+            <!-- Место под картинку надписи, когда она появится. Пока используем стилизованный текст -->
+            <!-- <img src="images/o_proekte.png" alt="О проекте" style="height: 60px; margin-bottom: 20px;"> -->
+            <h2 style="font-family: serif; font-size: 48px; color: #333; margin-bottom: 20px; font-weight: normal; letter-spacing: 2px;">О ПРОЕКТЕ</h2>
+            
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            
+            <!-- Соцсети -->
+            <div class="social-links">
+                <a href="#" class="social-circle">ВК</a>
+                <a href="#" class="social-circle">ВК</a>
+                <a href="#" class="social-circle">ВК</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер с контактной информацией -->
+    <footer class="footer container">
+        <p><strong>Контактная информация</strong></p>
+        <p>Ещё что-то</p>
+        <p>Ещё что-то</p>
+    </footer>
+
+    <!-- Логика строки поиска на главной странице -->
+    <script>
+        document.getElementById('mainSearchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                window.location.href = `pages/catalog.html?search=${encodeURIComponent(this.value)}`;
+            }
+        });
+    </script>
+</body>
+</html>

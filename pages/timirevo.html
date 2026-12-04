@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тимирево - СВОДЪ</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="../index.html"><img src="../images/zagolovok_2.jpg" alt="СВОДЪ" class="hero-image" style="height: 200px; object-fit: cover;"></a>
+    </header>
+
+    <main class="container">
+        <!-- Кнопки навигации -->
+        <nav class="top-nav">
+            <button onclick="history.back()" class="nav-btn">← Назад</button>
+            <a href="../index.html" class="nav-btn">⌂ На главную</a>
+        </nav>
+        <h1 class="page-title">Тимиревский археологический комплекс</h1>
+
+        <!-- Навигация (Хлебные крошки), чтобы можно было вернуться назад -->
+        <div id="breadcrumbs" class="breadcrumbs">
+            <!-- Сюда скрипт вставит пути: Могильник > Пол > Категория -->
+        </div>
+
+        <!-- Контейнер, где будут лежать папки или финальные карточки находок -->
+        <!-- Атрибут data-location указывает скрипту, какой это памятник -->
+        <section id="folderSystem" class="folder-system" data-location="timirevo">
+            <!-- Сюда всё будет рендериться скриптом -->
+        </section>
+
+        <!-- Рисунки Арины -->
+        <section class="historical-appearance" style="margin-top: 60px;">
+            <h3>Внешний вид жителей Поволжья</h3>
+           <div class="drawings-container">
+    <img src="../images/arina_m.jpg" alt="Мужской костюм" class="drawing-image">
+    <img src="../images/arina_f.jpg" alt="Женский костюм" class="drawing-image">
+</div>
+        </section>
+    </main>
+
+    <script src="../data.js"></script>
+    <script src="../script.js"></script>
+<!-- ФУТЕР -->
+    <footer class="footer container">
+        <p><strong>Контактная информация</strong></p>
+        <p>Ещё что-то</p>
+        <p>Ещё что-то</p>
+    </footer>
+</body>
+</html>

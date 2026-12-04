@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Предметы быта - СВОДЪ</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="../index.html"><img src="../images/zagolovok_2.jpg" alt="СВОДЪ" class="hero-image" style="height: 200px; object-fit: cover;"></a>
+    </header>
+
+    <main class="container">
+        <!-- Кнопки навигации -->
+        <nav class="top-nav">
+            <button onclick="history.back()" class="nav-btn">← Назад</button>
+            <a href="../index.html" class="nav-btn">⌂ На главную</a>
+        </nav>
+        <h1 class="page-title">Предметы быта</h1>
+
+        <!-- Панель поиска (без выбора категории, она скрыта) -->
+        <section class="search-panel">
+            <input type="text" id="searchInput" placeholder="Поиск по названию или типу..." class="search-input">
+            
+            <div class="filters">
+                <select id="filterLocation" class="filter-select">
+                    <option value="all">Все могильники</option>
+                    <option value="timirevo">Тимирево</option>
+                    <option value="petrovskoe">Петровское</option>
+                    <option value="mikhailovskoe">Михайловское</option>
+                </select>
+
+                <!-- Скрытый фильтр категории, чтобы script.js понял, что выводить -->
+                <select id="filterCategory" style="display: none;">
+                    <option value="byit" selected>Предметы быта</option>
+                </select>
+
+                <select id="filterMaterial" class="filter-select">
+                    <option value="all">Все материалы</option>
+                    <option value="железо">Железо</option>
+                    <option value="серебро">Серебро</option>
+                    <option value="глина">Глина</option>
+                </select>
+                
+                <select id="filterPeriod" class="filter-select">
+                    <option value="all">Все периоды</option>
+                    <option value="9 век">9 век</option>
+                    <option value="10 век">10 век</option>
+                    <option value="11 век">11 век</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Сюда скрипт вставит карточки -->
+        <section id="catalogGrid" class="catalog-grid"></section>
+
+        <section class="historical-appearance" style="margin-top: 60px;">
+            <h3>Внешний вид жителей Поволжья</h3>
+           <div class="drawings-container">
+    <img src="../images/arina_m.jpg" alt="Мужской костюм" class="drawing-image">
+    <img src="../images/arina_f.jpg" alt="Женский костюм" class="drawing-image">
+</div>
+        </section>
+    </main>
+
+    <script src="../data.js"></script>
+    <script src="../script.js"></script>
+<!-- ФУТЕР -->
+    <footer class="footer container">
+        <p><strong>Контактная информация</strong></p>
+        <p>Ещё что-то</p>
+        <p>Ещё что-то</p>
+    </footer>
+</body>
+</html>

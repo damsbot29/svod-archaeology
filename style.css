@@ -1,0 +1,520 @@
+/* ========================================= */
+/* --- БАЗОВЫЕ НАСТРОЙКИ --- */
+/* ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f3ea; 
+    color: #4a3f35;
+    overflow-x: hidden;
+}
+
+/* Контейнер растянут на ширину экрана, но с адекватными отступами */
+.container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 20px 5%; /* Отступы по краям 5% экрана */
+}
+
+/* --- ШАПКА --- */
+.header {
+    width: 100%;
+    text-align: center;
+    background: #000;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- НАВИГАЦИЯ НА ВНУТРЕННИХ СТРАНИЦАХ --- */
+.top-nav {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 2px solid #a49481;
+    color: #5d4a38;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #a49481;
+    color: #fff;
+}
+
+/* ========================================= */
+/* --- АНИМИРОВАННЫЕ ПЛАШКИ (НА ВЕСЬ ЭКРАН) --- */
+/* ========================================= */
+.main-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.banner {
+    position: relative;
+    height: 200px; /* Вернули нормальную высоту */
+    width: 65%; 
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+}
+
+.banner-left {
+    align-self: flex-start;
+    justify-content: flex-start;
+    padding-left: 10%; 
+    -webkit-mask-image: linear-gradient(to right, black 60%, transparent 100%);
+    mask-image: linear-gradient(to right, black 60%, transparent 100%);
+}
+
+.banner-right {
+    align-self: flex-end;
+    justify-content: flex-end;
+    padding-right: 10%; 
+    -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);
+    mask-image: linear-gradient(to left, black 60%, transparent 100%);
+}
+
+.banner-default-img {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1; transition: opacity 0.4s ease;
+}
+
+.banner::after {
+    content: ""; position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 0.4s ease; z-index: 2;
+}
+
+.banner-left::after { background-image: url('https://images.unsplash.com/photo-1610705180860-26210f9273f2?q=80&w=800&auto=format&fit=crop'); }
+.banner-right::after { background-image: url('https://images.unsplash.com/photo-1590242200840-753bc6dc7df9?q=80&w=800&auto=format&fit=crop'); }
+
+.banner-text {
+    position: relative;
+    z-index: 3; color: #fff; font-size: 42px; font-family: 'Times New Roman', serif; font-weight: 300;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    opacity: 0; transition: opacity 0.4s ease;
+}
+
+.banner:hover .banner-default-img { opacity: 0; }
+.banner:hover::after { opacity: 0.8; }
+.banner:hover .banner-text { opacity: 1; }
+.banner-left:hover { transform: translateX(15px); }
+.banner-right:hover { transform: translateX(-15px); }
+
+/* ========================================= */
+/* --- СТРОКА ПОИСКА НА ГЛАВНОЙ --- */
+/* ========================================= */
+.main-search-wrapper {
+    margin-bottom: 30px;
+}
+
+.main-search-bar {
+    display: flex;
+    align-items: center;
+    background: #877766;
+    padding: 15px 30px; /* Вернули адекватный отступ */
+    border-radius: 35px;
+    width: 100%;
+}
+
+.main-search-bar input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px; /* Вернули адекватный шрифт */
+    outline: none;
+    margin-left: 15px;
+    width: 100%;
+}
+
+.main-search-bar input::placeholder {
+    color: #e0d8cd;
+}
+
+/* ========================================= */
+/* --- КАТАЛОГ И КАРТА (ГЛАВНАЯ СТРАНИЦА) --- */
+/* ========================================= */
+.catalog-and-map {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; /* Адекватное разделение колонок */
+    margin-bottom: 60px;
+}
+
+/* Мини-каталог на главной */
+.mini-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* ИСПРАВЛЕНИЕ КАРТИНОК: чтобы не обрезались и были одинакового размера */
+.item-card {
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 250px; /* Жестко задаем высоту карточки */
+}
+
+.item-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Картинка впишется целиком, не обрезаясь */
+    border-radius: 4px;
+}
+
+.btn-full-catalog {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 15px 40px; 
+    background-color: #a49481;
+    color: white;
+    text-decoration: none;
+    border-radius: 35px;
+    text-align: center;
+    transition: background 0.3s;
+    font-size: 20px;
+}
+
+.btn-full-catalog:hover, .btn-location:hover {
+    background-color: #7d6e5c;
+}
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.map-image {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.map-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 450px; /* Кнопки будут широкими, но не на пол-экрана */
+}
+
+.btn-location {
+    padding: 15px 20px;
+    background-color: #a49481;
+    color: white;
+    text-decoration: none;
+    border-radius: 35px;
+    text-align: center;
+    transition: background 0.3s;
+    font-size: 20px;
+}
+
+/* ========================================= */
+/* --- О ПРОЕКТЕ --- */
+/* ========================================= */
+.about-project {
+    margin-bottom: 60px;
+}
+
+.about-project p {
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 1000px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #d3c5b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #5d4a38;
+    font-weight: bold;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.social-circle:hover {
+    transform: scale(1.1);
+    background-color: #a49481;
+    color: white;
+}
+
+/* ========================================= */
+/* --- РИСУНКИ И ФУТЕР --- */
+/* ========================================= */
+.historical-appearance h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.drawings-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* ИСПРАВЛЕНИЕ ДЛЯ РИСУНКОВ АРИНЫ */
+.drawing-image {
+    width: 100%;
+    height: 400px;
+    object-fit: contain; /* Рисунок впишется целиком, не обрезая ноги или голову */
+    background: #fff; /* Белый фон, чтобы заполнить пустые места */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.footer {
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid #d3c5b8;
+    color: #5d4a38;
+    line-height: 1.8;
+}
+
+/* ========================================= */
+/* --- СТРАНИЦЫ КАТАЛОГА (СЕТКА + ПОИСК) --- */
+/* ========================================= */
+.page-title {
+    font-family: serif;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #5d4a38;
+}
+
+.search-panel {
+    background: #e6dfd1;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.search-input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #a49481;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.filter-select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #a49481;
+    border-radius: 4px;
+    background: #f7f3ea;
+    color: #4a3f35;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Карточки стали чуть шире */
+    gap: 25px;
+}
+
+/* ИСПРАВЛЕНИЕ КАРТИНОК В КАТАЛОГЕ */
+.catalog-item {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.catalog-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain; /* Не обрезает картинку, а вписывает её в квадрат */
+    background-color: #f7f3ea; /* Легкий фон вокруг картинки */
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.catalog-item h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #5d4a38;
+}
+
+.catalog-item p {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+/* ========================================= */
+/* --- СИСТЕМА ПАПОК (МОГИЛЬНИКИ) --- */
+/* ========================================= */
+.breadcrumbs {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: #7d6e5c;
+    background: #e6dfd1;
+    padding: 15px 20px;
+    border-radius: 8px;
+}
+
+.breadcrumbs span {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.breadcrumbs span:hover {
+    color: #4a3f35;
+    text-decoration: underline;
+}
+
+.breadcrumbs .separator {
+    margin: 0 10px;
+    color: #a49481;
+    cursor: default;
+    text-decoration: none !important;
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.folder-card {
+    background: #d3c5b8;
+    border: 2px solid #a49481;
+    border-radius: 10px 10px 0 0; 
+    padding: 30px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    position: relative;
+    color: #4a3f35;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.folder-card::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -2px;
+    width: 40%;
+    height: 12px;
+    background: #d3c5b8;
+    border: 2px solid #a49481;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    transition: background 0.2s;
+}
+
+.folder-card:hover, .folder-card:hover::before {
+    background: #a49481;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ========================================= */
+/* --- АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА) --- */
+/* ========================================= */
+@media (max-width: 900px) {
+    .catalog-and-map {
+        grid-template-columns: 1fr; 
+        gap: 40px;
+    }
+    .banner {
+        width: 85%;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+
+    .hero-image {
+        min-height: 120px;
+        object-fit: cover;
+    }
+    
+    .banner {
+        width: 100%; 
+        height: 140px;
+    }
+    .banner-left { padding-left: 20px; justify-content: center; align-self: center; }
+    .banner-right { padding-right: 20px; justify-content: center; align-self: center; }
+    
+    .banner-left, .banner-right {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    
+    .banner-text { font-size: 30px; }
+    
+    .main-search-bar { padding: 10px 20px; }
+    .main-search-bar input { font-size: 16px; }
+
+    .mini-catalog-grid, .catalog-grid, .drawings-container, .folder-grid { grid-template-columns: 1fr; }
+    .filters { grid-template-columns: 1fr; }
+    .top-nav { flex-direction: column; align-items: stretch; text-align: center; }
+    .about-project h2 { font-size: 28px !important; }
+}
